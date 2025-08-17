@@ -1,0 +1,165 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>GharSewa - Booking</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <style>
+    @media (max-width: 1024px) {
+      body {
+        min-width: 1024px;
+        overflow-x: auto;
+      }
+    }
+  </style>
+</head>
+<body class="bg-gray-50 text-gray-800 min-h-screen flex flex-col">
+
+  <!-- Header -->
+  <header class="bg-white shadow-md">
+    <div class="max-w-7xl mx-auto px-6 py-4 flex justify-between items-center">
+      <h1 class="text-3xl font-bold text-blue-600">GharSewa</h1>
+      <nav class="space-x-8 text-lg">
+        <a href="index.html" class="hover:text-blue-600">Home</a>
+        <a href="booking.html" class="text-blue-600 font-semibold">Booking</a>
+        <a href="providers.html" class="hover:text-blue-600">Providers</a>
+        <a href="about.html" class="hover:text-blue-600">About</a>
+        <a href="contact.html" class="hover:text-blue-600">Contact</a>
+      </nav>
+    </div>
+  </header>
+
+  <!-- Booking Form Section -->
+  <main class="flex-grow max-w-4xl mx-auto px-6 py-20 bg-white rounded-lg shadow-lg">
+    <h2 class="text-4xl font-bold text-center text-blue-700 mb-12">Book a Service</h2>
+
+    <form id="bookingForm" class="space-y-8" novalidate>
+      <div>
+        <label for="service" class="block text-lg font-medium mb-2">Select Service</label>
+        <select id="service" name="service" required class="w-full border border-gray-300 rounded-md px-4 py-3 focus:outline-none focus:ring-2 focus:ring-blue-400">
+          <option value="" disabled selected>Choose a service</option>
+          <option>Plumbing</option>
+          <option>Electrical</option>
+          <option>Cleaning</option>
+          <option>Carpentry</option>
+        </select>
+        <p class="text-red-600 mt-1 hidden" id="serviceError">Please select a service.</p>
+      </div>
+
+      <div>
+        <label for="name" class="block text-lg font-medium mb-2">Your Full Name</label>
+        <input type="text" id="name" name="name" required placeholder="Enter your full name" class="w-full border border-gray-300 rounded-md px-4 py-3 focus:outline-none focus:ring-2 focus:ring-blue-400" />
+        <p class="text-red-600 mt-1 hidden" id="nameError">Please enter your name.</p>
+      </div>
+
+      <div>
+        <label for="phone" class="block text-lg font-medium mb-2">Phone Number</label>
+        <input type="tel" id="phone" name="phone" required placeholder="+977 9800000000" pattern="^\+977\d{9}$" class="w-full border border-gray-300 rounded-md px-4 py-3 focus:outline-none focus:ring-2 focus:ring-blue-400" />
+        <p class="text-red-600 mt-1 hidden" id="phoneError">Enter a valid Nepali phone number (e.g. +9779800000000).</p>
+      </div>
+
+      <div>
+        <label for="address" class="block text-lg font-medium mb-2">Service Location</label>
+        <input type="text" id="address" name="address" required placeholder="Your address" class="w-full border border-gray-300 rounded-md px-4 py-3 focus:outline-none focus:ring-2 focus:ring-blue-400" />
+        <p class="text-red-600 mt-1 hidden" id="addressError">Please enter your address.</p>
+      </div>
+
+      <div>
+        <label for="date" class="block text-lg font-medium mb-2">Preferred Date</label>
+        <input type="date" id="date" name="date" required class="w-full border border-gray-300 rounded-md px-4 py-3 focus:outline-none focus:ring-2 focus:ring-blue-400" />
+        <p class="text-red-600 mt-1 hidden" id="dateError">Please select a date.</p>
+      </div>
+
+      <div class="text-center">
+        <button type="submit" class="bg-blue-600 text-white px-8 py-3 rounded-md hover:bg-blue-700 text-lg font-semibold">
+          Book Now
+        </button>
+      </div>
+    </form>
+  </main>
+
+  <!-- Booking Confirmation Modal -->
+  <div id="bookingModal" class="fixed inset-0 bg-black bg-opacity-50 hidden items-center justify-center z-50">
+    <div class="bg-white rounded-lg max-w-md mx-auto p-8 shadow-lg text-center">
+      <h3 class="text-2xl font-bold mb-4 text-blue-700">Booking Confirmed!</h3>
+      <p class="mb-6 text-gray-700">Thank you for booking a service with GharSewa. Our team will contact you shortly.</p>
+      <button id="closeModalBtn" class="bg-blue-600 text-white px-6 py-2 rounded hover:bg-blue-700 font-semibold">Close</button>
+    </div>
+  </div>
+
+  <!-- Footer -->
+  <footer class="bg-white mt-auto py-8 border-t">
+    <div class="max-w-7xl mx-auto px-6 text-center text-gray-500 text-sm">
+      &copy; 2025 GharSewa. All rights reserved.
+    </div>
+  </footer>
+
+  <script>
+    const bookingForm = document.getElementById('bookingForm');
+    const modal = document.getElementById('bookingModal');
+    const closeModalBtn = document.getElementById('closeModalBtn');
+
+    bookingForm.addEventListener('submit', function (e) {
+      e.preventDefault();
+
+      // Clear all error messages
+      ['serviceError', 'nameError', 'phoneError', 'addressError', 'dateError'].forEach(id => {
+        document.getElementById(id).classList.add('hidden');
+      });
+
+      let valid = true;
+
+      // Validate service select
+      const service = bookingForm.service.value;
+      if (!service) {
+        document.getElementById('serviceError').classList.remove('hidden');
+        valid = false;
+      }
+
+      // Validate name
+      if (!bookingForm.name.value.trim()) {
+        document.getElementById('nameError').classList.remove('hidden');
+        valid = false;
+      }
+
+      // Validate phone (Nepali format +977XXXXXXXXX)
+      const phonePattern = /^\+977\d{9}$/;
+      if (!phonePattern.test(bookingForm.phone.value.trim())) {
+        document.getElementById('phoneError').classList.remove('hidden');
+        valid = false;
+      }
+
+      // Validate address
+      if (!bookingForm.address.value.trim()) {
+        document.getElementById('addressError').classList.remove('hidden');
+        valid = false;
+      }
+
+      // Validate date
+      if (!bookingForm.date.value) {
+        document.getElementById('dateError').classList.remove('hidden');
+        valid = false;
+      }
+
+      if (!valid) return;
+
+      // Show confirmation modal
+      modal.classList.remove('hidden');
+    });
+
+    closeModalBtn.addEventListener('click', () => {
+      modal.classList.add('hidden');
+      bookingForm.reset();
+    });
+
+    // Optional: Close modal on click outside modal content
+    window.addEventListener('click', e => {
+      if (e.target === modal) {
+        modal.classList.add('hidden');
+        bookingForm.reset();
+      }
+    });
+  </script>
+</body>
+</html>

@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<html lang="en" >
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>GharSewa - Home</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <style>
+    @media (max-width: 1024px) {
+      body {
+        min-width: 1024px;
+        overflow-x: auto;
+      }
+    }
+  </style>
+</head>
+<body class="bg-gray-50 text-gray-800 min-h-screen flex flex-col">
+
+  <!-- Header -->
+  <header class="bg-white shadow-md">
+    <div class="max-w-7xl mx-auto px-6 py-4 flex justify-between items-center">
+      <h1 class="text-3xl font-bold text-blue-600">GharSewa</h1>
+      <nav class="space-x-8 text-lg">
+        <a href="index.html" class="text-blue-600 font-semibold">Home</a>
+        <a href="booking.html" class="hover:text-blue-600">Booking</a>
+        <a href="providers.html" class="hover:text-blue-600">Providers</a>
+        <a href="about.html" class="hover:text-blue-600">About</a>
+        <a href="contact.html" class="hover:text-blue-600">Contact</a>
+      </nav>
+    </div>
+  </header>
+
+  <!-- Hero Section -->
+  <section class="flex-grow max-w-7xl mx-auto px-6 py-20 flex items-center gap-16">
+    <div class="max-w-xl space-y-6">
+      <h2 class="text-5xl font-extrabold leading-tight text-blue-700">
+        Book Trusted Home Services in Nepal
+      </h2>
+      <p class="text-lg text-gray-700">
+        Find reliable electricians, plumbers, cleaners, and more at your doorstep with just a few clicks.
+      </p>
+
+      <form class="flex gap-4">
+        <div class="flex items-center border border-gray-300 rounded-md px-4 py-3 flex-grow focus-within:ring-2 focus-within:ring-blue-400">
+          <!-- Heroicon: Magnifying Glass -->
+          <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5 text-gray-400 mr-3" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z" />
+          </svg>
+          <input type="text" placeholder="Search for services..." class="flex-grow focus:outline-none" />
+        </div>
+        <button type="submit" class="bg-blue-600 text-white px-6 py-3 rounded-md hover:bg-blue-700">
+          Book Now
+        </button>
+      </form>
+    </div>
+
+    <!-- Placeholder for Banner Image -->
+    <div class="flex-grow h-80 bg-gray-300 rounded-lg flex items-center justify-center text-gray-500 text-xl select-none">
+      Banner Image Here
+    </div>
+  </section>
+
+  <!-- Services Section -->
+<section class="max-w-7xl mx-auto px-6 py-20">
+  <h3 class="text-3xl font-bold text-center text-blue-700 mb-12">Our Service Categories</h3>
+
+  <!-- Service List Section -->
+<section class="max-w-7xl mx-auto px-6 py-20 bg-gray-100 rounded-lg">
+  <h3 class="text-3xl font-bold text-center text-blue-700 mb-12">Available Services</h3>
+
+  <div class="grid grid-cols-3 gap-10">
+    <!-- Service Card Example -->
+    <div class="bg-white p-6 rounded-lg shadow hover:shadow-lg transition cursor-pointer">
+      <h4 class="text-xl font-semibold mb-2">Home Plumbing Repair</h4>
+      <p class="text-gray-600 mb-4">Fix leaks, clogged pipes, and other plumbing issues quickly and reliably.</p>
+      <button class="bg-blue-600 text-white px-5 py-2 rounded hover:bg-blue-700">Book Now</button>
+    </div>
+
+    <div class="bg-white p-6 rounded-lg shadow hover:shadow-lg transition cursor-pointer">
+      <h4 class="text-xl font-semibold mb-2">Electrical Wiring & Repair</h4>
+      <p class="text-gray-600 mb-4">Safe electrical wiring, installation, and repairs by certified electricians.</p>
+      <button class="bg-blue-600 text-white px-5 py-2 rounded hover:bg-blue-700">Book Now</button>
+    </div>
+
+    <div class="bg-white p-6 rounded-lg shadow hover:shadow-lg transition cursor-pointer">
+      <h4 class="text-xl font-semibold mb-2">Home Cleaning Service</h4>
+      <p class="text-gray-600 mb-4">Professional home cleaning to keep your space fresh and tidy.</p>
+      <button class="bg-blue-600 text-white px-5 py-2 rounded hover:bg-blue-700">Book Now</button>
+    </div>
+  </div>
+</section>
+
+
+  <div class="grid grid-cols-4 gap-12">
+    <!-- Plumbing -->
+    <div class="flex flex-col items-center space-y-4 bg-white p-8 rounded-lg shadow hover:shadow-lg cursor-pointer transition">
+      <!-- Icon: Wrench -->
+      <svg xmlns="http://www.w3.org/2000/svg" class="h-16 w-16 text-blue-600" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M14.7 6.3a1 1 0 010 1.4l-1.4 1.4 3.4 3.4-3.4 3.4-3.4-3.4-1.4 1.4a1 1 0 01-1.4 0L6 11.4a5 5 0 117.07-7.07l.63.63z" />
+      </svg>
+      <h4 class="text-xl font-semibold">Plumbing</h4>
+    </div>
+
+    <!-- Electrical -->
+    <div class="flex flex-col items-center space-y-4 bg-white p-8 rounded-lg shadow hover:shadow-lg cursor-pointer transition">
+      <!-- Icon: Lightning Bolt -->
+      <svg xmlns="http://www.w3.org/2000/svg" class="h-16 w-16 text-yellow-500" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 10V3L4 14h7v7l9-11h-7z" />
+      </svg>
+      <h4 class="text-xl font-semibold">Electrical</h4>
+    </div>
+
+    <!-- Cleaning -->
+    <div class="flex flex-col items-center space-y-4 bg-white p-8 rounded-lg shadow hover:shadow-lg cursor-pointer transition">
+      <!-- Icon: Sparkles -->
+      <svg xmlns="http://www.w3.org/2000/svg" class="h-16 w-16 text-green-500" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7" />
+      </svg>
+      <h4 class="text-xl font-semibold">Cleaning</h4>
+    </div>
+
+    <!-- Carpentry -->
+    <div class="flex flex-col items-center space-y-4 bg-white p-8 rounded-lg shadow hover:shadow-lg cursor-pointer transition">
+      <!-- Icon: Cube Transparent -->
+      <svg xmlns="http://www.w3.org/2000/svg" class="h-16 w-16 text-red-600" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M20 12H4" />
+      </svg>
+      <h4 class="text-xl font-semibold">Carpentry</h4>
+    </div>
+  </div>
+</section>
+
+
+  <!-- Footer -->
+  <footer class="bg-white mt-auto py-8 border-t">
+    <div class="max-w-7xl mx-auto px-6 text-center text-gray-500 text-sm">
+      &copy; 2025 GharSewa. All rights reserved.
+    </div>
+  </footer>
+
+</body>
+</html>

@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>GharSewa Admin Dashboard</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+      @media (max-width: 1024px) {
+        body {
+          min-width: 1024px;
+          overflow-x: auto;
+        }
+      }
+    </style>
+  </head>
+  <body class="bg-gray-100 text-gray-800">
+    <!-- Header -->
+    <header class="bg-white shadow-md">
+      <div class="max-w-7xl mx-auto px-4 py-4 flex justify-between items-center">
+        <h1 class="text-2xl font-bold text-blue-600">GharSewa Admin</h1>
+        <nav class="space-x-6">
+          <a href="index.html" class="hover:text-blue-600">Home</a>
+          <a href="booking.html" class="hover:text-blue-600">Bookings</a>
+          <a href="providers.html" class="hover:text-blue-600">Providers</a>
+          <a href="users.html" class="hover:text-blue-600">Users</a>
+          <a href="contact.html" class="hover:text-blue-600">Messages</a>
+        </nav>
+      </div>
+    </header>
+
+    <!-- Dashboard Content -->
+    <main class="max-w-7xl mx-auto px-4 py-12">
+      <h2 class="text-3xl font-bold mb-8">Admin Dashboard</h2>
+
+      <!-- Stats Section -->
+      <div class="grid grid-cols-3 gap-6">
+        <div class="bg-white p-6 rounded shadow text-center">
+          <h3 class="text-xl font-semibold">Total Bookings</h3>
+          <p class="text-3xl font-bold text-blue-600 mt-2">120</p>
+        </div>
+
+        <div class="bg-white p-6 rounded shadow text-center">
+          <h3 class="text-xl font-semibold">Active Providers</h3>
+          <p class="text-3xl font-bold text-blue-600 mt-2">45</p>
+        </div>
+
+        <div class="bg-white p-6 rounded shadow text-center">
+          <h3 class="text-xl font-semibold">Registered Users</h3>
+          <p class="text-3xl font-bold text-blue-600 mt-2">340</p>
+        </div>
+      </div>
+
+      <!-- Latest Bookings Table -->
+      <div class="mt-12">
+        <h3 class="text-2xl font-semibold mb-4">Recent Bookings</h3>
+        <div class="overflow-x-auto">
+          <table class="min-w-full bg-white shadow rounded">
+            <thead>
+              <tr class="bg-gray-100 text-left">
+                <th class="p-4">Booking ID</th>
+                <th class="p-4">Customer</th>
+                <th class="p-4">Service</th>
+                <th class="p-4">Status</th>
+                <th class="p-4">Date</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td class="p-4">B001</td>
+                <td class="p-4">Ravi Shrestha</td>
+                <td class="p-4">Plumbing</td>
+                <td class="p-4 text-green-600">Completed</td>
+                <td class="p-4">Aug 5, 2025</td>
+              </tr>
+              <tr class="bg-gray-50">
+                <td class="p-4">B002</td>
+                <td class="p-4">Asha Karki</td>
+                <td class="p-4">Cleaning</td>
+                <td class="p-4 text-yellow-600">Pending</td>
+                <td class="p-4">Aug 6, 2025</td>
+              </tr>
+              <tr>
+                <td class="p-4">B003</td>
+                <td class="p-4">Kiran Lama</td>
+                <td class="p-4">Electrical</td>
+                <td class="p-4 text-red-600">Cancelled</td>
+                <td class="p-4">Aug 7, 2025</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </main>
+
+    <!-- Footer -->
+    <footer class="bg-white mt-20 py-8 border-t">
+      <div class="max-w-6xl mx-auto px-4 text-center">
+        <p class="text-sm text-gray-500">&copy; 2025 GharSewa Admin Panel. All rights reserved.</p>
+      </div>
+    </footer>
+  </body>
+</html>

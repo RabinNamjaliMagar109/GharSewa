@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>GharSewa - Contact</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <style>
+    @media (max-width: 1024px) {
+      body {
+        min-width: 1024px;
+        overflow-x: auto;
+      }
+    }
+  </style>
+</head>
+<body class="bg-gray-50 text-gray-800 min-h-screen flex flex-col">
+
+  <!-- Header -->
+  <header class="bg-white shadow-md">
+    <div class="max-w-7xl mx-auto px-6 py-4 flex justify-between items-center">
+      <h1 class="text-3xl font-bold text-blue-600">GharSewa</h1>
+      <nav class="space-x-8 text-lg">
+        <a href="index.html" class="hover:text-blue-600">Home</a>
+        <a href="booking.html" class="hover:text-blue-600">Booking</a>
+        <a href="providers.html" class="hover:text-blue-600">Providers</a>
+        <a href="about.html" class="hover:text-blue-600">About</a>
+        <a href="contact.html" class="text-blue-600 font-semibold">Contact</a>
+      </nav>
+    </div>
+  </header>
+
+  <!-- Contact Form Section -->
+  <main class="flex-grow max-w-4xl mx-auto px-6 py-20 bg-white rounded-lg shadow-lg">
+    <h2 class="text-4xl font-bold text-center text-blue-700 mb-12">Contact Us</h2>
+
+    <form id="contactForm" class="space-y-8" novalidate>
+      <div>
+        <label for="name" class="block text-lg font-medium mb-2">Full Name</label>
+        <input type="text" id="name" name="name" required placeholder="Your full name" class="w-full border border-gray-300 rounded-md px-4 py-3 focus:outline-none focus:ring-2 focus:ring-blue-400" />
+        <p class="text-red-600 mt-1 hidden" id="nameError">Please enter your name.</p>
+      </div>
+
+      <div>
+        <label for="email" class="block text-lg font-medium mb-2">Email Address</label>
+        <input type="email" id="email" name="email" required placeholder="you@example.com" class="w-full border border-gray-300 rounded-md px-4 py-3 focus:outline-none focus:ring-2 focus:ring-blue-400" />
+        <p class="text-red-600 mt-1 hidden" id="emailError">Please enter a valid email address.</p>
+      </div>
+
+      <div>
+        <label for="subject" class="block text-lg font-medium mb-2">Subject</label>
+        <input type="text" id="subject" name="subject" required placeholder="Subject of your message" class="w-full border border-gray-300 rounded-md px-4 py-3 focus:outline-none focus:ring-2 focus:ring-blue-400" />
+        <p class="text-red-600 mt-1 hidden" id="subjectError">Please enter the subject.</p>
+      </div>
+
+      <div>
+        <label for="message" class="block text-lg font-medium mb-2">Message</label>
+        <textarea id="message" name="message" rows="5" required placeholder="Write your message here..." class="w-full border border-gray-300 rounded-md px-4 py-3 focus:outline-none focus:ring-2 focus:ring-blue-400"></textarea>
+        <p class="text-red-600 mt-1 hidden" id="messageError">Please enter your message.</p>
+      </div>
+
+      <div class="text-center">
+        <button type="submit" class="bg-blue-600 text-white px-8 py-3 rounded-md hover:bg-blue-700 text-lg font-semibold">
+          Send Message
+        </button>
+      </div>
+    </form>
+  </main>
+
+  <!-- Footer -->
+  <footer class="bg-white mt-auto py-8 border-t">
+    <div class="max-w-7xl mx-auto px-6 text-center text-gray-500 text-sm">
+      &copy; 2025 GharSewa. All rights reserved.
+    </div>
+  </footer>
+
+  <script>
+    const contactForm = document.getElementById('contactForm');
+
+    contactForm.addEventListener('submit', function (e) {
+      e.preventDefault();
+
+      // Clear all error messages
+      ['nameError', 'emailError', 'subjectError', 'messageError'].forEach(id => {
+        document.getElementById(id).classList.add('hidden');
+      });
+
+      let valid = true;
+
+      // Validate name
+      if (!contactForm.name.value.trim()) {
+        document.getElementById('nameError').classList.remove('hidden');
+        valid = false;
+      }
+
+      // Validate email with simple regex
+      const emailPattern = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+      if (!emailPattern.test(contactForm.email.value.trim())) {
+        document.getElementById('emailError').classList.remove('hidden');
+        valid = false;
+      }
+
+      // Validate subject
+      if (!contactForm.subject.value.trim()) {
+        document.getElementById('subjectError').classList.remove('hidden');
+        valid = false;
+      }
+
+      // Validate message
+      if (!contactForm.message.value.trim()) {
+        document.getElementById('messageError').classList.remove('hidden');
+        valid = false;
+      }
+
+      if (!valid) return;
+
+      alert('Thank you for contacting us! We will get back to you soon.');
+      contactForm.reset();
+    });
+  </script>
+</body>
+</html>

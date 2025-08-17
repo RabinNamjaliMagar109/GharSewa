@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>GharSewa - Users</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+      @media (max-width: 1024px) {
+        body {
+          min-width: 1024px;
+          overflow-x: auto;
+        }
+      }
+    </style>
+  </head>
+  <body class="bg-gray-100 text-gray-800">
+    <!-- Header -->
+    <header class="bg-white shadow-md">
+      <div class="max-w-7xl mx-auto px-4 py-4 flex justify-between items-center">
+        <h1 class="text-2xl font-bold text-blue-600">GharSewa Admin</h1>
+        <nav class="space-x-6">
+          <a href="index.html" class="hover:text-blue-600">Home</a>
+          <a href="booking.html" class="hover:text-blue-600">Bookings</a>
+          <a href="providers.html" class="hover:text-blue-600">Providers</a>
+          <a href="users.html" class="text-blue-600 font-semibold">Users</a>
+          <a href="contact.html" class="hover:text-blue-600">Messages</a>
+        </nav>
+      </div>
+    </header>
+
+    <!-- Users List Section -->
+    <main class="max-w-7xl mx-auto px-4 py-12">
+      <h2 class="text-3xl font-bold mb-8">Registered Users</h2>
+
+      <div class="overflow-x-auto">
+        <table class="min-w-full bg-white shadow rounded">
+          <thead>
+            <tr class="bg-gray-100 text-left">
+              <th class="p-4">User ID</th>
+              <th class="p-4">Name</th>
+              <th class="p-4">Email</th>
+              <th class="p-4">Phone</th>
+              <th class="p-4">Registered Date</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td class="p-4">U001</td>
+              <td class="p-4">Rabin Magar</td>
+              <td class="p-4">rabin@example.com</td>
+              <td class="p-4">9800000000</td>
+              <td class="p-4">Jul 15, 2025</td>
+            </tr>
+            <tr class="bg-gray-50">
+              <td class="p-4">U002</td>
+              <td class="p-4">Sita Gurung</td>
+              <td class="p-4">sita@example.com</td>
+              <td class="p-4">9812345678</td>
+              <td class="p-4">Jul 20, 2025</td>
+            </tr>
+            <tr>
+              <td class="p-4">U003</td>
+              <td class="p-4">Bikash Thapa</td>
+              <td class="p-4">bikash@example.com</td>
+              <td class="p-4">9823456789</td>
+              <td class="p-4">Aug 1, 2025</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </main>
+
+    <!-- Footer -->
+    <footer class="bg-white mt-20 py-8 border-t">
+      <div class="max-w-6xl mx-auto px-4 text-center">
+        <p class="text-sm text-gray-500">&copy; 2025 GharSewa Admin Panel. All rights reserved.</p>
+      </div>
+    </footer>
+  </body>
+</html>
